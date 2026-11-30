@@ -38,7 +38,7 @@ a imagem.
 
 | Variável | Obrigatória | Padrão | Descrição |
 |---|---|---|---|
-| `GRUPO_JID` | quando habilitado | — | JID do grupo dedicado; apenas suas mensagens são processadas |
+| `GRUPO_JID` | não | vazio | JID do grupo dedicado; apenas suas mensagens são processadas. Vazio permite parear e escolher o grupo pelo nome (rota `GET /groups`); até lá toda mensagem recebida é descartada e o envio responde `409` |
 | `ADAPTER_SECRET` | quando habilitado | — | Segredo compartilhado exigido nos endpoints HTTP de entrada |
 | `WEBHOOK_URL` | quando habilitado | — | Endpoint do orquestrador para onde os eventos são encaminhados |
 | `WEBHOOK_SECRET` | quando habilitado | — | Chave HMAC-SHA256 usada para assinar os eventos encaminhados |
@@ -102,6 +102,8 @@ Todos os endpoints, exceto `GET /health`, exigem o cabeçalho
 |---|---|---|---|
 | `GET` | `/health` | — | `200 {"status":"connected\|degraded\|down"}` |
 | `POST` | `/messages` | `{ "text": string }` | `202 {"status":"queued"}` (enviada ao grupo dedicado) |
+| `GET` | `/pairing` | — | `200 {"status":…,"qrPng":"data:image/png;base64,…"\|null}`: o QR de pareamento como imagem enquanto a sessão não está pareada |
+| `GET` | `/groups` | — | `200 {"groups":[{"jid","subject"}]}` com a sessão conectada; `409` se não estiver |
 | `GET` | `/media/{ref}` | `ref` opaco | stream de mídia `200`; `404` se desconhecido/expirado, `413` se acima do limite, `415` se não for uma imagem permitida |
 
 Os eventos de entrada são enviados para `WEBHOOK_URL` como JSON, assinados com
