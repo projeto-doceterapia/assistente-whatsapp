@@ -188,7 +188,7 @@ async def test_status_only_event_yields_no_messages() -> None:
 async def test_send_text_posts_text_payload() -> None:
     graph = _FakeGraph()
     channel = _make_channel(graph)
-    message_id = await channel.send_text("5511999999999", "oi")
+    message_id = await channel.send_text("5511900000001", "oi")
     assert message_id == "wamid.TEST1"
     assert graph.sent[0]["type"] == "text"
     assert graph.sent[0]["text"]["body"] == "oi"
@@ -198,7 +198,7 @@ async def test_send_notification_posts_template_without_newlines() -> None:
     graph = _FakeGraph()
     channel = _make_channel(graph)
     await channel.send_notification(
-        "5511999999999", "estoque_baixo", {"insumo": "Açúcar", "saldo": "1 kg", "minimo": "2 kg"}
+        "5511900000001", "estoque_baixo", {"insumo": "Açúcar", "saldo": "1 kg", "minimo": "2 kg"}
     )
     payload = graph.sent[0]
     assert payload["type"] == "template"
@@ -211,7 +211,7 @@ async def test_send_notification_posts_template_without_newlines() -> None:
 def _text_message() -> InboundMessage:
     return InboundMessage(
         id="in-text",
-        sender="5511999999999",
+        sender="5511900000001",
         kind=MessageKind.TEXT,
         timestamp=datetime(2026, 6, 14, tzinfo=timezone.utc),
         text="oi",

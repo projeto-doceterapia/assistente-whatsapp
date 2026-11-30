@@ -30,7 +30,7 @@ from tests.invoice_fixtures import VALID_KEY
 
 pytestmark = pytest.mark.asyncio
 
-BENEFICIARIA = "5511999999999"
+BENEFICIARIA = "5511900000001"
 CATEGORIAS = [Categoria(idCategoriaInsumo=1, nome="Farinhas")]
 
 

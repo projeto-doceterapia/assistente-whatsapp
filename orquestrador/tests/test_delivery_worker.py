@@ -13,7 +13,7 @@ from app.delivery.state import DeliveryState
 from app.delivery.worker import DeliveryWorker, create_delivery_worker
 from tests.fake_redis import FakeRedis
 
-RECIPIENT = "5511999999999"
+RECIPIENT = "5511900000001"
 WINDOW_START = datetime(2026, 6, 15, 8, 0, tzinfo=timezone.utc)
 WINDOW_END = datetime(2026, 6, 15, 8, 10, tzinfo=timezone.utc)
 

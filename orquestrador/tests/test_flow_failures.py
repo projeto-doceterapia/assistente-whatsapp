@@ -36,7 +36,7 @@ from tests.flow_fakes import FakeState
 
 pytestmark = pytest.mark.asyncio
 
-BENEFICIARIA = "5511999999999"
+BENEFICIARIA = "5511900000001"
 CATEGORIAS = [Categoria(idCategoriaInsumo=1, nome="Básicos")]
 
 _CATALOGO = {

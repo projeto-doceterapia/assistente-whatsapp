@@ -29,9 +29,9 @@ from tests.flow_fakes import FakeState
 pytestmark = pytest.mark.asyncio
 
 # Configured beneficiary in E.164 with a plus sign, as documented.
-BENEFICIARIA = "+5511999999999"
-BENEFICIARIA_DIGITS = "5511999999999"
-BENEFICIARIA_NO_NINTH = "551199999999"
+BENEFICIARIA = "+5511900000001"
+BENEFICIARIA_DIGITS = "5511900000001"
+BENEFICIARIA_NO_NINTH = "551100000001"
 GROUP_ID = "120363021234567890"
 CATEGORIAS = [Categoria(idCategoriaInsumo=1, nome="Farinhas")]
 

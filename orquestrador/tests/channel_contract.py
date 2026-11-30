@@ -12,7 +12,7 @@ from app.channel.port import (
     MessageKind,
 )
 
-E164_RECIPIENT = "5511999999999"
+E164_RECIPIENT = "5511900000001"
 
 
 class ChannelContract:

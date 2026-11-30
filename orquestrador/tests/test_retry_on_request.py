@@ -36,7 +36,7 @@ from tests.test_retry_worker import FakeClock, FixedRandom
 
 pytestmark = pytest.mark.asyncio
 
-BENEFICIARIA = "5511999999999"
+BENEFICIARIA = "5511900000001"
 CATEGORIAS = [Categoria(idCategoriaInsumo=1, nome="Farinhas")]
 
 
