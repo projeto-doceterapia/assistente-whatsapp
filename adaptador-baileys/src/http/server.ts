@@ -1,5 +1,6 @@
 import Fastify, { type FastifyInstance } from 'fastify'
 import { timingSafeEqual } from 'node:crypto'
+import QRCode from 'qrcode'
 import type { MediaRefStore } from '../media/mediaStore.js'
 import { MediaRejectedError, type HealthState, type WaSocket } from '../whatsapp/types.js'
 
@@ -47,10 +48,36 @@ export function buildServer(deps: ServerDeps): FastifyInstance {
     if (typeof body.text !== 'string' || body.text.length === 0) {
       return reply.code(400).send({ error: 'text is required' })
     }
+    if (deps.sendAllowedJid === '') {
+      return reply.code(409).send({ error: 'group not configured' })
+    }
     // The adapter only ever sends to the dedicated group; a caller-supplied
     // target is ignored to keep the linked account scoped to one chat.
     await deps.socket.sendText(deps.sendAllowedJid, body.text)
     return reply.code(202).send({ status: 'queued' })
+  })
+
+  // Pairing state for the local launcher: the QR is returned as a PNG data URL
+  // so the panel can draw it; it expires in seconds and only exists unpaired.
+  app.get('/pairing', async (request, reply) => {
+    if (!secretMatches(deps.adapterSecret, request.headers[ADAPTER_SECRET_HEADER])) {
+      return reply.code(401).send({ error: 'unauthorized' })
+    }
+    const qr = deps.socket.pairingQr()
+    const qrPng = qr === null ? null : await QRCode.toDataURL(qr, { margin: 2, width: 280 })
+    return { status: deps.socket.health(), qrPng }
+  })
+
+  // Groups of the paired account, so the launcher can pick the dedicated group
+  // by name instead of copying an id from the logs.
+  app.get('/groups', async (request, reply) => {
+    if (!secretMatches(deps.adapterSecret, request.headers[ADAPTER_SECRET_HEADER])) {
+      return reply.code(401).send({ error: 'unauthorized' })
+    }
+    if (deps.socket.health() !== 'connected') {
+      return reply.code(409).send({ error: 'not connected' })
+    }
+    return { groups: await deps.socket.listGroups() }
   })
 
   app.get<{ Params: { ref: string } }>('/media/:ref', async (request, reply) => {
