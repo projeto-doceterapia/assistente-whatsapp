@@ -2,8 +2,18 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { loadConfig } from '../../src/config/config.js'
 
-test('requires secrets and group when baileys is enabled', () => {
-  assert.throws(() => loadConfig({ BAILEYS_ENABLED: 'true' }), /GRUPO_JID/)
+test('requires secrets when baileys is enabled', () => {
+  assert.throws(() => loadConfig({ BAILEYS_ENABLED: 'true' }), /ADAPTER_SECRET/)
+})
+
+test('starts without a group so the account can be paired first', () => {
+  const config = loadConfig({
+    BAILEYS_ENABLED: 'true',
+    ADAPTER_SECRET: 's1',
+    WEBHOOK_URL: 'http://orq/hook',
+    WEBHOOK_SECRET: 's2',
+  })
+  assert.equal(config.grupoJid, '')
 })
 
 test('loads a full config when all required vars are present', () => {
