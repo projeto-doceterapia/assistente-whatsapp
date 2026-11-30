@@ -125,7 +125,7 @@ async def test_own_message_echo_is_dropped() -> None:
     channel = _make_channel(adapter)
     message = InboundMessage(
         id="echo-1",
-        sender="5511999999999",
+        sender="5511900000001",
         kind=MessageKind.TEXT,
         timestamp=datetime(2026, 6, 14, tzinfo=timezone.utc),
         text="enviado por mim",
@@ -143,7 +143,7 @@ async def test_session_event_is_not_a_message() -> None:
 async def test_send_text_calls_adapter() -> None:
     adapter = _FakeAdapter()
     channel = _make_channel(adapter)
-    message_id = await channel.send_text("5511999999999", "oi")
+    message_id = await channel.send_text("5511900000001", "oi")
     assert message_id.startswith("baileys-")
     assert adapter.sent == ["oi"]
 

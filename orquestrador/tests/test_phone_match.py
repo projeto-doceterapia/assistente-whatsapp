@@ -14,20 +14,20 @@ from app.channels.settings import BaileysSettings
 
 
 def test_digits_keeps_only_digits() -> None:
-    assert digits("+55 (11) 99999-9999") == "5511999999999"
-    assert digits("5511999999999@s.whatsapp.net") == "5511999999999"
+    assert digits("+55 (11) 90000-0001") == "5511900000001"
+    assert digits("5511900000001@s.whatsapp.net") == "5511900000001"
     assert digits("") == ""
 
 
 def test_plus_sign_vs_none_match() -> None:
-    assert same_phone("+5511999999999", "5511999999999")
-    assert same_phone("5511999999999", "+5511999999999")
+    assert same_phone("+5511900000001", "5511900000001")
+    assert same_phone("5511900000001", "+5511900000001")
 
 
 def test_ninth_digit_missing_both_directions() -> None:
     # 13-digit (with ninth) equals the 12-digit form missing that ninth digit.
-    assert same_phone("5511999999999", "551199999999")
-    assert same_phone("551199999999", "5511999999999")
+    assert same_phone("5511900000001", "551100000001")
+    assert same_phone("551100000001", "5511900000001")
 
 
 def test_non_brazilian_numbers_compare_exactly() -> None:
@@ -37,34 +37,34 @@ def test_non_brazilian_numbers_compare_exactly() -> None:
 
 
 def test_different_numbers_are_false() -> None:
-    assert not same_phone("5511999999999", "5511888888888")
+    assert not same_phone("5511900000001", "5511888888888")
 
 
 def test_empty_never_matches() -> None:
-    assert not same_phone("", "5511999999999")
-    assert not same_phone("5511999999999", "")
+    assert not same_phone("", "5511900000001")
+    assert not same_phone("5511900000001", "")
     assert not same_phone("", "")
 
 
 def test_different_area_code_is_false() -> None:
     # Same subscriber tail but different area code (11 vs 21) is a different line.
-    assert not same_phone("5511999999999", "552199999999")
+    assert not same_phone("5511900000001", "552100000001")
 
 
 def test_group_like_id_is_false() -> None:
     # WhatsApp group JIDs normalize to a long digit run (e.g. 18 digits); it is
     # never the beneficiary and must not match a mobile number.
-    assert not same_phone("120363021234567890", "5511999999999")
+    assert not same_phone("120363021234567890", "5511900000001")
 
 
 def test_ninth_digit_rule_requires_leading_nine() -> None:
     # A 13-digit number whose fifth digit is not 9 is not the ninth-digit form,
     # so dropping a digit must not make it equal to a 12-digit number.
-    assert not same_phone("5511899999999", "551199999999")
+    assert not same_phone("5511800000001", "551100000001")
 
 
 _WEBHOOK_SECRET = "webhook-secret"
-_BENEFICIARIA = "+5511999999999"
+_BENEFICIARIA = "+5511900000001"
 
 
 def _parsed_sender(sender_jid: str) -> str:
@@ -97,9 +97,9 @@ def _parsed_sender(sender_jid: str) -> str:
 
 def test_adapter_sender_forms_reach_the_beneficiary_match() -> None:
     # What the adapter can send for a group author, traced through the channel.
-    assert same_phone(_parsed_sender("5511999999999@s.whatsapp.net"), _BENEFICIARIA)
-    assert same_phone(_parsed_sender("5511999999999:12@s.whatsapp.net"), _BENEFICIARIA)
-    assert same_phone(_parsed_sender("551199999999@s.whatsapp.net"), _BENEFICIARIA)
+    assert same_phone(_parsed_sender("5511900000001@s.whatsapp.net"), _BENEFICIARIA)
+    assert same_phone(_parsed_sender("5511900000001:12@s.whatsapp.net"), _BENEFICIARIA)
+    assert same_phone(_parsed_sender("551100000001@s.whatsapp.net"), _BENEFICIARIA)
 
 
 def test_lid_and_group_ids_never_match_the_beneficiary() -> None:

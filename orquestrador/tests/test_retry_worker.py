@@ -29,7 +29,7 @@ from app.retry.worker import RetryWorker
 from tests.fake_redis import FakeRedis
 from tests.flow_fakes import FakeState
 
-RECIPIENT = "5511999999999"
+RECIPIENT = "5511900000001"
 
 
 class FakeClock:

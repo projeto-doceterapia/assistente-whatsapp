@@ -64,7 +64,7 @@ def _baileys_event() -> bytes:
         {
             "event": "message",
             "id": "b-1",
-            "senderJid": "5511999999999@s.whatsapp.net",
+            "senderJid": "5511900000001@s.whatsapp.net",
             "fromMe": False,
             "kind": "text",
             "text": "comprei arroz",
@@ -84,7 +84,7 @@ def _cloud_event() -> bytes:
                             "value": {
                                 "messages": [
                                     {
-                                        "from": "5511999999999",
+                                        "from": "5511900000001",
                                         "id": "c-1",
                                         "timestamp": "0",
                                         "type": "text",
