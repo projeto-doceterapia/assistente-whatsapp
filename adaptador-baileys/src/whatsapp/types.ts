@@ -1,3 +1,5 @@
+import type { GroupInfo } from './groups.js'
+
 // Connection health states reported by GET /health.
 export type HealthState = 'connected' | 'degraded' | 'down'
 
@@ -78,6 +80,10 @@ export interface WaSocket {
   // The paired account's own JID, or null when unpaired. Used to attribute own
   // messages (which carry no participant) in the test mode.
   ownJid(): string | null
+  // The current pairing QR text while the session is unpaired, else null.
+  pairingQr(): string | null
+  // Groups of the paired account, id and name only. Fails when not connected.
+  listGroups(): Promise<GroupInfo[]>
 }
 
 export type InboundHandler = (raw: RawInbound) => void | Promise<void>

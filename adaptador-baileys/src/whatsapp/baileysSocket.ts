@@ -14,7 +14,7 @@ import {
   readCapped,
 } from '../media/mediaGuard.js'
 import { logger } from '../config/logger.js'
-import { describeGroups } from './groups.js'
+import { describeGroups, type GroupInfo } from './groups.js'
 import { decideReconnect } from './reconnect.js'
 import { SentMessageRegistry } from './sentRegistry.js'
 import type {
@@ -52,6 +52,7 @@ export class BaileysWaSocket implements WaSocket {
   private attempt = 0
   private closed = false
   private groupsListed = false
+  private qr: string | null = null
   private readonly messages = new Map<string, WAMessage>()
   // Tracks ids of messages this adapter sent, so their fromMe echoes can be
   // dropped in the opt-in own-message test mode. Unused when the flag is off.
@@ -85,8 +86,10 @@ export class BaileysWaSocket implements WaSocket {
         // logged so the operator can render it; it is not a secret and expires
         // in seconds, but logs must stay private since they identify the chat.
         logger.info({ qr }, 'scan QR to pair the WhatsApp session')
+        this.qr = qr
       }
       if (connection === 'open') {
+        this.qr = null
         this.state = 'connected'
         this.attempt = 0
         void this.onSession({ type: 'connected', timestamp: Date.now() })
@@ -214,6 +217,17 @@ export class BaileysWaSocket implements WaSocket {
     } finally {
       ;(stream as { destroy?: () => void }).destroy?.()
     }
+  }
+
+  pairingQr(): string | null {
+    return this.qr
+  }
+
+  async listGroups(): Promise<GroupInfo[]> {
+    if (this.sock === null || this.state !== 'connected') {
+      throw new Error('WhatsApp session is not connected')
+    }
+    return describeGroups(await this.sock.groupFetchAllParticipating())
   }
 
   health(): HealthState {

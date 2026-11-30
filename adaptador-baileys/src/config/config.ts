@@ -39,8 +39,10 @@ function optional(env: NodeJS.ProcessEnv, name: string, fallback: string): strin
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AdapterConfig {
   const baileysEnabled = optional(env, 'BAILEYS_ENABLED', 'true').toLowerCase() !== 'false'
 
-  // GRUPO_JID, WEBHOOK_URL and secrets are only required when the real
-  // connection is on; disabled mode is for image/health verification only.
+  // WEBHOOK_URL and secrets are only required when the real connection is on;
+  // disabled mode is for image/health verification only. GRUPO_JID may stay
+  // empty so the account can be paired and the group picked by name first;
+  // until it is set every inbound message is dropped and sending is refused.
   const read = baileysEnabled
     ? (name: string) => required(env, name)
     : (name: string) => optional(env, name, '')
@@ -49,7 +51,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AdapterConfig 
     port: Number(optional(env, 'PORT', '8080')),
     host: optional(env, 'HOST', '0.0.0.0'),
     sessionDir: optional(env, 'SESSION_DIR', './session'),
-    grupoJid: read('GRUPO_JID'),
+    grupoJid: optional(env, 'GRUPO_JID', ''),
     adapterSecret: read('ADAPTER_SECRET'),
     webhookUrl: read('WEBHOOK_URL'),
     webhookSecret: read('WEBHOOK_SECRET'),
